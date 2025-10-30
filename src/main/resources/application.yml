@@ -1,0 +1,30 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: utf-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: ai-agent
+  ai:
+    openai:
+#      TODO 修改ai配置，项目使用的是阿里云的dashscope，可以更换为其他openai兼容的ai
+      api-key: ${api-key}
+      base-url: https://dashscope.aliyuncs.com/compatible-mode
+      chat:
+        options:
+          model: qwen-plus
+      embedding:
+        options:
+          model: text-embedding-v3
+#      TODO 替换数据库配置
+    vectorstore:
+      qdrant:
+        host: localhost
+        port: 6334
+        collection-name: ai_agent
+        use-tls: false
+        initialize-schema: true
